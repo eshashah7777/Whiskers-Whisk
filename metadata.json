@@ -1,0 +1,6 @@
+{
+  "name": "Whiskers & Whisk",
+  "description": "A cozy, aesthetic cat café serving comforting brunch, specialty matcha, and sweet desserts in a peaceful sanctuary filled with adorable rescue cats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
