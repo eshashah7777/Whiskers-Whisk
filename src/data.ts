@@ -8,8 +8,8 @@ import { MenuItem, Cat, Review, CafeEvent, GalleryItem } from './types';
 // Let's use the generated image paths precisely as they are saved
 export const IMAGES = {
   heroCafe: '/src/assets/images/hero_cafe_1783312865478.jpg',
-  strawberryPancakes: '/src/assets/images/strawberry_pancakes_1783312878545.jpg',
-  matchaLatte: '/src/assets/images/matcha_latte_1783312892648.jpg',
+  strawberryPancakes: 'https://i.ibb.co/6RtDrf26/image.png',
+  matchaLatte: 'https://i.ibb.co/dJtxWMvR/image.png',
 };
 
 export const menuItems: MenuItem[] = [
