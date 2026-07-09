@@ -296,7 +296,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'g3',
-    image: IMAGES.heroCafe,
+    image: 'https://i.ibb.co/1tG759x8/image.png',
     category: 'Interior',
     caption: 'A glimpse into our sunlit, cozy seating corner.'
   },
