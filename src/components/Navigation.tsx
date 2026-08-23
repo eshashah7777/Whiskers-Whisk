@@ -61,7 +61,7 @@ export default function Navigation({ activeTab, setActiveTab }: NavigationProps)
         </button>
 
         {/* Desktop Navigation with React Bits GooeyNav */}
-        <div className="hidden lg:flex items-center justify-center flex-1 mx-2 overflow-visible">
+        <div className="hidden lg:flex items-center justify-end flex-1 ml-4 overflow-visible">
           <GooeyNav
             items={navItems}
             activeIndex={activeIndex}
@@ -75,27 +75,8 @@ export default function Navigation({ activeTab, setActiveTab }: NavigationProps)
           />
         </div>
 
-        {/* Call to Action Button */}
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => handleNavClick('reservations')}
-            className="group px-5 py-2 text-sm font-bold text-white bg-dusty-rose hover:bg-rose-500 rounded-full shadow-sm transition-all duration-300 hover:scale-105 flex items-center gap-2 cursor-pointer"
-            style={{ fontFamily: 'var(--font-accent)' }}
-          >
-            <span>Book a Table</span>
-            <Heart className="h-3.5 w-3.5 fill-white text-white group-hover:scale-125 transition-transform duration-300" />
-          </button>
-        </div>
-
         {/* Mobile Menu Button */}
-        <div className="lg:hidden flex items-center gap-3">
-          <button
-            onClick={() => handleNavClick('reservations')}
-            className="px-4 py-1.5 text-xs font-bold text-white bg-dusty-rose rounded-full cursor-pointer"
-            style={{ fontFamily: 'var(--font-accent)' }}
-          >
-            Book
-          </button>
+        <div className="lg:hidden flex items-center">
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="p-2 text-espresso hover:text-dusty-rose transition-colors cursor-pointer"
