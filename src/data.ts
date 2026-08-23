@@ -7,7 +7,7 @@ import { MenuItem, Cat, Review, CafeEvent, GalleryItem } from './types';
 
 // Let's use the generated image paths precisely as they are saved
 export const IMAGES = {
-  heroCafe: '/src/assets/images/hero_cafe_1783312865478.jpg',
+  heroCafe: 'https://i.ibb.co/YBstBqcP/pexels-ruby-ruby-20919055-9023233.jpg',
   strawberryPancakes: 'https://i.ibb.co/6RtDrf26/image.png',
   matchaLatte: 'https://i.ibb.co/dJtxWMvR/image.png',
 };
