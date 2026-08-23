@@ -5,6 +5,7 @@
 
 import { useState } from 'react';
 import { Menu as MenuIcon, X, Heart } from 'lucide-react';
+import GooeyNav from './GooeyNav';
 
 interface NavigationProps {
   activeTab: string;
@@ -24,7 +25,11 @@ const navItems = [
 
 export default function Navigation({ activeTab, setActiveTab }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+
+  const activeIndex = Math.max(
+    0,
+    navItems.findIndex((item) => item.id === activeTab)
+  );
 
   const handleNavClick = (tabId: string) => {
     setActiveTab(tabId);
@@ -33,12 +38,12 @@ export default function Navigation({ activeTab, setActiveTab }: NavigationProps)
   };
 
   return (
-    <nav className="sticky top-4 z-40 mx-auto w-[92%] max-w-7xl rounded-full border border-blush-pink bg-white/80 px-8 py-3.5 shadow-sm backdrop-blur-md transition-all duration-300">
+    <nav className="sticky top-4 z-40 mx-auto w-[92%] max-w-7xl rounded-full border border-blush-pink bg-white/85 px-6 py-2.5 shadow-sm backdrop-blur-md transition-all duration-300">
       <div className="flex items-center justify-between">
         {/* Brand Logo */}
         <button
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2.5 group cursor-pointer"
+          className="flex items-center gap-2.5 group cursor-pointer shrink-0 mr-2"
         >
           <img
             src="https://i.ibb.co/H5M35bg/whiskers-and-whisk-logo.png"
@@ -46,44 +51,32 @@ export default function Navigation({ activeTab, setActiveTab }: NavigationProps)
             className="h-8 w-8 object-contain rounded-full bg-rose-50/50 p-0.5 border border-rose-100 transition-transform group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
-          <span className="text-2xl font-semibold tracking-wide text-espresso transition-all group-hover:text-dusty-rose" style={{ fontFamily: 'var(--font-logo)' }}>
+          <span className="text-2xl font-semibold tracking-wide text-espresso transition-all group-hover:text-dusty-rose whitespace-nowrap" style={{ fontFamily: 'var(--font-logo)' }}>
             Whiskers & Whisk
           </span>
-          <div className="relative">
+          <div className="relative hidden xl:inline-block">
             <span className="text-xl inline-block group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">🐾</span>
             <Heart className="absolute -top-1 -right-1 h-3.5 w-3.5 fill-rose-400 text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-pulse" />
           </div>
         </button>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => {
-            const isActive = activeTab === item.id;
-            const isHovered = hoveredTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                onMouseEnter={() => setHoveredTab(item.id)}
-                onMouseLeave={() => setHoveredTab(null)}
-                className={`relative px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-full cursor-pointer flex items-center gap-1 ${
-                  isActive
-                    ? 'bg-cocoa-brown text-white shadow-sm'
-                    : 'text-warm-brown hover:text-dusty-rose'
-                }`}
-                style={{ fontFamily: 'var(--font-accent)' }}
-              >
-                {item.label}
-                {isHovered && !isActive && (
-                  <Heart className="h-3 w-3 fill-rose-400 text-rose-400 animate-bounce" />
-                )}
-              </button>
-            );
-          })}
+        {/* Desktop Navigation with React Bits GooeyNav */}
+        <div className="hidden lg:flex items-center justify-center flex-1 mx-2 overflow-visible">
+          <GooeyNav
+            items={navItems}
+            activeIndex={activeIndex}
+            onItemClick={(item) => handleNavClick(item.id || 'home')}
+            particleCount={14}
+            particleDistances={[75, 12]}
+            particleR={80}
+            animationTime={500}
+            timeVariance={250}
+            colors={[1, 2, 3, 1, 2, 4]}
+          />
         </div>
 
         {/* Call to Action Button */}
-        <div className="hidden sm:flex items-center gap-2">
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
           <button
             onClick={() => handleNavClick('reservations')}
             className="group px-5 py-2 text-sm font-bold text-white bg-dusty-rose hover:bg-rose-500 rounded-full shadow-sm transition-all duration-300 hover:scale-105 flex items-center gap-2 cursor-pointer"
