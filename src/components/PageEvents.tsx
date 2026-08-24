@@ -32,7 +32,12 @@ export default function PageEvents() {
 
     if (savedEvents) {
       try {
-        setEvents(JSON.parse(savedEvents));
+        const parsed: CafeEvent[] = JSON.parse(savedEvents);
+        const merged = eventsList.map((defaultEv) => {
+          const matched = parsed.find((p) => p.id === defaultEv.id);
+          return matched ? { ...defaultEv, spotsLeft: matched.spotsLeft } : defaultEv;
+        });
+        setEvents(merged);
       } catch (e) {
         setEvents(eventsList);
       }

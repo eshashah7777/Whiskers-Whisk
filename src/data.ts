@@ -238,7 +238,7 @@ export const eventsList: CafeEvent[] = [
   {
     id: 'e1',
     title: 'Purrs & Poses: Cat Yoga',
-    date: 'Saturday, July 11',
+    date: 'Saturday, September 12',
     time: '9:00 AM - 10:30 AM',
     description: 'A gentle vinyasa flow class guided by an expert instructor, surrounded by our playful resident cats who might join you on your mat or nap under your bridge pose.',
     price: 2175,
@@ -249,7 +249,7 @@ export const eventsList: CafeEvent[] = [
   {
     id: 'e2',
     title: 'Meow & Matcha Social',
-    date: 'Wednesday, July 15',
+    date: 'Wednesday, September 16',
     time: '5:00 PM - 7:00 PM',
     description: 'An evening of premium matcha tasting, delicious strawberry desserts, and a presentation on Japanese cat-café history, followed by dedicated one-on-one play sessions with our cats.',
     price: 1565,
@@ -260,7 +260,7 @@ export const eventsList: CafeEvent[] = [
   {
     id: 'e3',
     title: 'Cozy Book Club Night',
-    date: 'Thursday, July 23',
+    date: 'Thursday, September 24',
     time: '6:30 PM - 8:00 PM',
     description: 'Bring your current read and join our book club for a peaceful reading hour in the presence of purring cats, followed by sweet treats and cozy conversations with fellow book and animal lovers.',
     price: 1045,
@@ -271,7 +271,7 @@ export const eventsList: CafeEvent[] = [
   {
     id: 'e4',
     title: 'Sweet Sunday Adoption Day',
-    date: 'Sunday, July 26',
+    date: 'Sunday, September 27',
     time: '1:00 PM - 4:00 PM',
     description: 'We partner with the local animal shelter to bring down wonderful adoptable rescue kittens! Meet potential family members and learn about safe fostering in a supportive, cozy atmosphere.',
     price: 0,
