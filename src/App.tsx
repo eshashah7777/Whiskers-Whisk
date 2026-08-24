@@ -20,6 +20,7 @@ import PageReservations from './components/PageReservations';
 import PageAbout from './components/PageAbout';
 import PageContact from './components/PageContact';
 import { PrdModal } from './components/PrdModal';
+import { AudioWidget } from './components/AudioWidget';
 
 import { Booking } from './types';
 
@@ -238,6 +239,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Audio Ambient Widget */}
+      <AudioWidget />
 
       {/* PRD Document PDF Viewer & Downloader Modal */}
       <PrdModal isOpen={isPrdOpen} onClose={() => setIsPrdOpen(false)} />

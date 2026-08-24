@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { Heart, Sparkles, AlertCircle } from 'lucide-react';
 import { catsList } from '../data';
 import { Cat } from '../types';
+import { soundEngine } from '../utils/audio';
 
 interface FloatingHeart {
   id: number;
@@ -41,6 +42,9 @@ export default function PageCats() {
   };
 
   const handlePetCat = (catId: string) => {
+    // Play cozy purr and gentle meow sound
+    soundEngine.playPurrSound();
+
     // Increment count
     const updated = cats.map((c) => {
       if (c.id === catId) {
