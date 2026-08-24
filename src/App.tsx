@@ -5,7 +5,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Heart, Instagram, Facebook, Compass } from 'lucide-react';
+import { Heart, Instagram, Facebook, Compass, FileText } from 'lucide-react';
 
 import Navigation from './components/Navigation';
 import CursorPawPrints from './components/CursorPawPrints';
@@ -19,12 +19,14 @@ import PageEvents from './components/PageEvents';
 import PageReservations from './components/PageReservations';
 import PageAbout from './components/PageAbout';
 import PageContact from './components/PageContact';
+import { PrdModal } from './components/PrdModal';
 
 import { Booking } from './types';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [isPrdOpen, setIsPrdOpen] = useState<boolean>(false);
 
   useEffect(() => {
     // Load bookings from local storage
@@ -216,7 +218,14 @@ export default function App() {
           <div>
             &copy; {new Date().getFullYear()} Whiskers & Whisk Café. All rights reserved. • Built with love and treats.
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              onClick={() => setIsPrdOpen(true)}
+              className="px-2.5 py-1 rounded-md bg-rose-100/70 text-dusty-rose font-bold hover:bg-dusty-rose hover:text-white transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <FileText className="h-3 w-3" />
+              <span>PRD Document (PDF)</span>
+            </button>
             <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-dusty-rose transition-colors flex items-center gap-1">
               <Instagram className="h-3 w-3" /> Instagram
             </a>
@@ -229,6 +238,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* PRD Document PDF Viewer & Downloader Modal */}
+      <PrdModal isOpen={isPrdOpen} onClose={() => setIsPrdOpen(false)} />
     </div>
   );
 }
