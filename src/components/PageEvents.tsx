@@ -175,7 +175,7 @@ export default function PageEvents() {
                         {event.title}
                       </h3>
                       <span className="text-base font-accent font-bold text-dusty-rose bg-blush-pink px-3 py-0.5 rounded-full">
-                        {event.price === 0 ? 'FREE' : `$${event.price.toFixed(2)}`}
+                        {event.price === 0 ? 'FREE' : `₹${event.price.toLocaleString('en-IN')}`}
                       </span>
                     </div>
 

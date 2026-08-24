@@ -42,14 +42,14 @@ const seasons: SeasonData[] = [
     items: [
       {
         name: 'Sakura Blossom Latte',
-        price: 6.50,
+        price: 565,
         description: 'Espresso infused with sweet cherry blossom syrup, steamed oat milk, and pink sugar sprinkles.',
         emoji: '🌸☕',
         badge: 'Spring Favorite'
       },
       {
         name: 'Lavender Lemon Tart',
-        price: 8.00,
+        price: 695,
         description: 'Buttery shortbread crust filled with tart organic lemon curd and finished with dried organic culinary lavender.',
         emoji: '🍋🍰',
         badge: 'Botanical'
@@ -69,14 +69,14 @@ const seasons: SeasonData[] = [
     items: [
       {
         name: 'Peach Purr-fect Iced Tea',
-        price: 5.75,
+        price: 500,
         description: 'Chilled premium jasmine green tea shaken with fresh peach purée, organic mint, and sweet honey pearls.',
         emoji: '🍑🍹',
         badge: 'Thirst Quencher'
       },
       {
         name: 'Mango Soufflé Pancakes',
-        price: 13.50,
+        price: 1175,
         description: 'Our signature ultra-fluffy soufflé pancakes topped with fresh diced mangoes, coconut whipped cream, and mango glaze.',
         emoji: '🥞🥭',
         badge: 'Chef Special'
@@ -96,14 +96,14 @@ const seasons: SeasonData[] = [
     items: [
       {
         name: 'Pumpkin Spice Cat-puccino',
-        price: 6.25,
+        price: 545,
         description: 'Creamy cappuccino with real roasted pumpkin purée, maple syrup, and autumn pumpkin pie spice mix.',
         emoji: '🎃☕',
         badge: 'Classic Spiced'
       },
       {
         name: 'Spiced Apple Caramel Tart',
-        price: 8.50,
+        price: 740,
         description: 'Cinnamon-spiced honeycrisp apples in a crispy shell, drizzled with homemade salted butter caramel.',
         emoji: '🍎🥧',
         badge: 'Warm Bake'
@@ -123,14 +123,14 @@ const seasons: SeasonData[] = [
     items: [
       {
         name: 'Peppermint White Mocha',
-        price: 6.50,
+        price: 565,
         description: 'Rich white chocolate mocha infused with cooling organic peppermint, finished with velvety whipped cream.',
         emoji: '🍬☕',
         badge: 'Holiday Hug'
       },
       {
         name: 'Snowy Coconut Crepes',
-        price: 11.50,
+        price: 1000,
         description: 'Delicate crepes stuffed with sweet cream cheese, folded and dusted with shredded organic coconut and white glaze.',
         emoji: '🥥🥞',
         badge: 'Winter Sweet'
@@ -234,7 +234,7 @@ export default function PageMenu() {
                         {item.badge}
                       </span>
                       <span className="font-accent text-xs font-bold text-dusty-rose bg-blush-pink/60 px-2 py-0.5 rounded-full">
-                        ${item.price.toFixed(2)}
+                        ₹{item.price.toLocaleString('en-IN')}
                       </span>
                     </div>
                     <h4 className="font-heading text-base font-bold text-espresso flex items-center gap-1.5 mt-1">
@@ -412,7 +412,7 @@ export default function PageMenu() {
                     {item.name}
                   </h3>
                   <span className="font-accent text-base font-bold text-dusty-rose bg-blush-pink px-2.5 py-0.5 rounded-full">
-                    ${item.price.toFixed(2)}
+                    ₹{item.price.toLocaleString('en-IN')}
                   </span>
                 </div>
                 

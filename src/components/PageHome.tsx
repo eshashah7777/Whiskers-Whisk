@@ -263,7 +263,7 @@ export default function PageHome({ setActiveTab, onAddBooking }: PageHomeProps) 
                     {dish.name}
                   </h3>
                   <span className="font-accent text-base font-bold text-dusty-rose bg-blush-pink px-2.5 py-0.5 rounded-full">
-                    ${dish.price.toFixed(2)}
+                    ₹{dish.price.toLocaleString('en-IN')}
                   </span>
                 </div>
                 
